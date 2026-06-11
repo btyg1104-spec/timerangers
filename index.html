@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>타임레인저 — 1000평 실내 테마파크 기획 제안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--card:#fff;--text:#1A1B2E;--muted:#6B7280;--border:#E5E7EB;
+  --story:#2563EB;--story-light:#EFF6FF;--story-dark:#1E3A8A;
+  --free:#059669;--free-light:#ECFDF5;--free-dark:#064E3B;
+  --gold:#D97706;--gold-light:#FFFBEB;--gold-dark:#78350F;
+  --hero-bg:#0D1117;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(245,243,238,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.7rem 0}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-brand{font-family:'Playfair Display',serif;font-weight:900;font-size:1.15rem;color:var(--text);text-decoration:none;letter-spacing:-.5px}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{font-size:.8rem;color:var(--muted);text-decoration:none;font-weight:500;letter-spacing:.02em;transition:color .15s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+
+/* CONTAINERS */
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+.section{padding:5.5rem 0}
+.section-alt{background:#fff}
+.divider{border:none;border-top:1px solid var(--border)}
+
+/* TYPOGRAPHY */
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.display{font-family:'Playfair Display',serif}
+h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4vw,2.6rem);font-weight:700;line-height:1.15;margin-bottom:.875rem}
+.lead{font-size:1rem;color:var(--muted);max-width:580px;line-height:1.75;margin-bottom:2.5rem}
+
+/* PAPER BADGE */
+.pb{display:inline-block;font-size:.65rem;font-family:'Courier New',monospace;background:var(--text);color:var(--bg);padding:1px 5px;border-radius:2px;letter-spacing:.4px;vertical-align:middle;margin-left:3px;white-space:nowrap}
+.pb.b{background:var(--story-dark)}
+.pb.g{background:var(--free-dark)}
+.pb.a{background:var(--gold-dark)}
+
+/* HERO */
+.hero{padding:6rem 0 5rem;background:var(--hero-bg);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 65% -10%,rgba(37,99,235,.22) 0%,transparent 55%),radial-gradient(ellipse 60% 100% at 10% 110%,rgba(5,150,105,.14) 0%,transparent 50%)}
+.hero-inner{position:relative;z-index:1}
+.hero-eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,243,238,.45);margin-bottom:1.25rem}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(3.25rem,8vw,6.5rem);line-height:1.02;letter-spacing:-2px;color:#F5F3EE;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:#F59E0B}
+.hero-sub{font-size:1.05rem;color:rgba(245,243,238,.65);max-width:520px;margin-bottom:2.5rem;line-height:1.75}
+.hero-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.htag{display:inline-block;font-size:.72rem;font-weight:500;padding:.3rem .75rem;border-radius:20px;border:1px solid;color:rgba(245,243,238,.65)}
+.htag.bl{border-color:rgba(37,99,235,.5);background:rgba(37,99,235,.15);color:#93C5FD}
+.htag.gr{border-color:rgba(5,150,105,.5);background:rgba(5,150,105,.12);color:#6EE7B7}
+.htag.go{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12);color:#FCD34D}
+.htag.ne{border-color:rgba(245,243,238,.15);background:rgba(245,243,238,.05)}
+
+/* STATS BAR */
+.stats-bar{background:#fff;border-bottom:1px solid var(--border);padding:1.5rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.75rem;font-weight:900;line-height:1}
+.stat-l{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.card-s{border-color:#BFDBFE;background:var(--story-light)}
+.card-f{border-color:#A7F3D0;background:var(--free-light)}
+.card-g{border-color:#FDE68A;background:var(--gold-light)}
+
+/* CONCEPT */
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+.clist{list-style:none;font-size:.875rem}
+.clist li{padding:.35rem 0;border-top:1px solid;display:flex;gap:.5rem;align-items:flex-start;line-height:1.5}
+.clist li::before{content:'—';flex-shrink:0;opacity:.5}
+
+/* TARGET */
+.target-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem}
+.tlist{list-style:none;font-size:.875rem}
+.tlist li{padding:.35rem 0;border-top:1px solid;display:flex;gap:.5rem;align-items:flex-start;line-height:1.5}
+.tlist li::before{content:'→';flex-shrink:0;font-weight:600}
+
+/* STORY PATH */
+.story-path{display:flex;flex-direction:column;gap:0}
+.srow{display:grid;grid-template-columns:1fr 28px 1.5fr;gap:.5rem;align-items:center;margin-bottom:0}
+.sc{background:var(--card);border:1px solid #BFDBFE;border-radius:8px;padding:.875rem 1rem}
+.sc.key{border-color:#FDE68A;background:var(--gold-light);border-width:2px}
+.sc.side{border-color:var(--border);background:#FAFAFA}
+.sc-num{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--story);color:#fff;font-size:.6rem;font-weight:700;margin-right:.4rem;flex-shrink:0}
+.sc-num.k{background:var(--gold)}
+.sarrow{text-align:center;font-size:1.1rem;color:var(--story);line-height:1}
+.sturn{font-size:1rem;color:var(--story);padding:.1rem 0}
+.sturn.r{text-align:right;padding-right:calc(37.5% + 14px)}
+.sturn.l{text-align:left;padding-left:0}
+.sturn.c{text-align:center}
+.sc-name{font-size:.85rem;font-weight:600;color:var(--story-dark);margin-bottom:.2rem;display:flex;align-items:center;flex-wrap:wrap;gap:.25rem}
+.sc-desc{font-size:.78rem;color:var(--muted);line-height:1.45}
+.srow-full{margin-bottom:0}
+
+/* FREE GRID */
+.free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem}
+.fc{background:var(--card);border:1px solid #A7F3D0;border-radius:8px;padding:.875rem}
+.fc.big{grid-column:span 3;background:var(--free-light)}
+.fc-id{font-size:.65rem;font-weight:700;font-family:'Courier New',monospace;color:var(--free);margin-bottom:.3rem}
+.fc-name{font-size:.9rem;font-weight:600;color:var(--free-dark);margin-bottom:.2rem}
+.fc-desc{font-size:.78rem;color:var(--free);line-height:1.45}
+
+/* FLOOR PLAN */
+.fp{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:.8rem}
+.fp-entrance{background:#F3F4F6;padding:.7rem 1rem;text-align:center;border-bottom:1px solid var(--border);font-weight:600;color:#374151;font-size:.82rem}
+.fp-hub-row{display:flex;border-bottom:1px solid var(--border)}
+.fp-svc{flex:0 0 130px;background:#F9FAFB;padding:1rem .875rem;border-right:1px solid var(--border);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem}
+.fp-hub{flex:1;background:var(--story-light);border:1.5px solid #BFDBFE;margin:.5rem;border-radius:8px;padding:.875rem;text-align:center}
+.fp-entry{flex:0 0 130px;background:#EFF6FF;border-left:1px solid #BFDBFE;padding:1rem .875rem;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem}
+.fp-zones{display:flex;min-height:240px}
+.fp-free{flex:0 0 44%;border-right:1px dashed #A7F3D0;padding:.875rem;background:rgba(236,253,245,.25)}
+.fp-story{flex:1;padding:.875rem}
+.fp-room-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:.375rem}
+.fp-room{background:#fff;border:.5px solid #A7F3D0;border-radius:4px;padding:4px 6px;font-size:.7rem;color:var(--free-dark)}
+.fp-room.span2{grid-column:span 2}
+.fp-sroom{background:#fff;border:.5px solid #BFDBFE;border-radius:4px;padding:4px 6px;font-size:.7rem;color:var(--story-dark)}
+.fp-sroom.key{background:var(--gold-light);border-color:#FDE68A;color:var(--gold-dark);font-weight:600}
+.fp-path{display:flex;flex-direction:column;gap:2px}
+.fp-pr{display:flex;gap:3px;align-items:center}
+.fp-pa{font-size:.85rem;color:var(--story);flex-shrink:0}
+
+/* SIZE CHIPS */
+.size-row{display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap}
+.size-chip{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.6rem 1.1rem;flex:1;min-width:110px;text-align:center}
+.size-chip.dark{background:var(--text)}
+
+/* PRINCIPLES */
+.prin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.prin{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.25rem;position:relative;overflow:hidden}
+.prin::before{content:attr(data-n);font-family:'Playfair Display',serif;font-size:4rem;font-weight:900;color:#F3F4F6;position:absolute;top:-.5rem;right:.75rem;line-height:1;pointer-events:none}
+.prin-title{font-size:.9rem;font-weight:600;margin-bottom:.4rem;position:relative;line-height:1.4}
+.prin-desc{font-size:.82rem;color:var(--muted);line-height:1.6;position:relative}
+
+/* PAPERS */
+.paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.paper{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem}
+.p-num{font-size:.65rem;font-family:'Courier New',monospace;font-weight:700;color:var(--muted);margin-bottom:.25rem}
+.p-title{font-size:.82rem;font-weight:600;line-height:1.35;margin-bottom:.3rem}
+.p-meta{font-size:.75rem;color:var(--muted);line-height:1.5}
+.p-key{font-size:.72rem;margin-top:.5rem;font-style:italic}
+
+/* FOOTER */
+footer{background:var(--text);color:rgba(245,243,238,.6);padding:2.5rem 0;font-size:.82rem}
+.foot-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1.5rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .concept-grid,.target-grid,.stats-grid,.prin-grid{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr 24px 1fr}
+  .free-grid,.fp-room-grid{grid-template-columns:1fr 1fr}
+  .fc.big{grid-column:span 2}
+  .fp-hub-row,.fp-zones{flex-direction:column}
+  .fp-svc,.fp-entry,.fp-free{flex:none;width:100%}
+  .fp-free{border-right:none;border-bottom:1px dashed #A7F3D0}
+  .nav-links{display:none}
+  .hero h1{letter-spacing:-1px}
+  .sturn.r{padding-right:calc(50% + 12px)}
+  .split-grid{grid-template-columns:1fr}
+  .split-left{border-right:none;padding-right:0;border-bottom:1px solid var(--border);padding-bottom:1.5rem;margin-bottom:1.5rem}
+}
+
+/* COMPARE SECTION */
+.compare-toggle-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--text);color:var(--bg);font-size:.875rem;font-weight:600;padding:.625rem 1.375rem;border-radius:8px;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .15s,transform .1s,opacity .15s}
+.compare-toggle-btn:hover{background:#374151}
+.compare-toggle-btn:active{transform:scale(.98)}
+.compare-panel{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(0.4,0,0.2,1),opacity .4s ease;opacity:0}
+.compare-panel.open{max-height:820px;opacity:1;overflow:visible}
+.split-grid{display:grid;grid-template-columns:42% 1fr;gap:2.5rem;padding-top:2rem;align-items:start}
+.split-left{border-right:1px solid var(--border);padding-right:2.5rem}
+.theme-btn-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.theme-btn{padding:.35rem .875rem;border-radius:20px;font-size:.78rem;font-weight:500;cursor:pointer;border:1.5px solid;background:transparent;transition:all .18s;font-family:'Inter',sans-serif}
+.score-row{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;border-bottom:.5px solid var(--border)}
+.score-lbl{flex:0 0 76px;font-size:.72rem;color:var(--muted);line-height:1.3}
+.score-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.score-fill{height:5px;border-radius:3px;transition:width .45s cubic-bezier(0.4,0,0.2,1)}
+.score-num{flex:0 0 22px;text-align:right;font-size:.75rem;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">타임레인저</a>
+    <ul class="nav-links">
+      <li><a href="#concept">컨셉</a></li>
+      <li><a href="#target">타겟</a></li>
+      <li><a href="#story">스토리존</a></li>
+      <li><a href="#free">자유탐험존</a></li>
+      <li><a href="#space">공간배치</a></li>
+      <li><a href="#principles">설계원칙</a></li>
+      <li><a href="#papers">논문</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container hero-inner">
+    <div class="hero-eyebrow">1000평 실내 테마파크 기획 제안 — 부산 칠드런스 뮤지엄 리뉴얼</div>
+    <h1>TIME<br><em>RANGERS</em></h1>
+    <p class="hero-sub">시간여행 × 환경 복구 — 14편의 게임 공간학 논문이 설계한 경험. 아이와 2030 커플이 같은 하드웨어로 완전히 다른 게임을 한다.</p>
+    <div class="hero-tags">
+      <span class="htag bl">스토리존 11개 챕터</span>
+      <span class="htag gr">자유탐험존 9개</span>
+      <span class="htag go">분리수거 레버 = S3·S6 공유</span>
+      <span class="htag ne">14편 논문 기반 설계</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-n" style="color:var(--story)">1,000</div><div class="stat-l">총 면적 (평)</div></div>
+      <div><div class="stat-n" style="color:var(--text)">20</div><div class="stat-l">총 어트랙션</div></div>
+      <div><div class="stat-n" style="color:var(--free)">2</div><div class="stat-l">타겟 그룹</div></div>
+      <div><div class="stat-n" style="color:var(--gold)">14</div><div class="stat-l">설계 근거 논문</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCEPT -->
+<section class="section" id="concept">
+  <div class="container">
+    <div class="eyebrow">01 / 컨셉</div>
+    <h2 class="section-title">왜 시간여행 × 환경복구인가</h2>
+    <p class="lead">4개 테마(환경복구·시간여행·미스터리·판타지)를 14편 논문 기준으로 비교한 결과, 단일 테마는 두 타겟 중 하나를 포기합니다. 두 테마의 약점이 서로 상쇄됩니다.</p>
+
+    <div class="concept-grid">
+      <div class="card card-s">
+        <div class="eyebrow" style="color:var(--story)">시간여행 — 큰 틀</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--story-dark);margin-bottom:.875rem">타임레인저의 세계관</div>
+        <ul class="clist" style="color:var(--story-dark)">
+          <li style="border-color:#BFDBFE">재방문율 최고 — 과거·현재·미래 3회차 구성 <span class="pb b">Calleja(4)</span></li>
+          <li style="border-color:#BFDBFE">시각 스펙터클 → SSM 공간지도 형성 빠름 <span class="pb b">Wirth(12)</span></li>
+          <li style="border-color:#BFDBFE">커플: 시대 선택지 → SDT 자율성 충족 <span class="pb b">SDT(10)</span></li>
+          <li style="border-color:#BFDBFE">아이: 시대마다 다른 공룡·우주인 비주얼</li>
+        </ul>
+      </div>
+      <div class="card card-g">
+        <div class="eyebrow" style="color:var(--gold)">환경복구 — 핵심 챕터 통합</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold-dark);margin-bottom:.875rem">2087 환경 플랜트</div>
+        <ul class="clist" style="color:var(--gold-dark)">
+          <li style="border-color:#FDE68A">분리수거 레버 자연 통합 — 재설계 비용 0 <span class="pb a">Fragments(8)</span></li>
+          <li style="border-color:#FDE68A">교육 메시지를 "미션"으로 포장 <span class="pb a">Jenkins(2)</span></li>
+          <li style="border-color:#FDE68A">현실 사물 의미 연결 → 현존감+몰입 동시↑ <span class="pb a">Fragments(8)</span></li>
+          <li style="border-color:#FDE68A">CO₂ OOkg 절약 효과 표시 — 교육은 클리어 후</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div style="font-size:.78rem;color:var(--muted)">4개 테마 비교</div>
+      <div style="flex:1;font-size:.875rem">시간여행(재방문 5점) + 환경복구(교육통합 5점) → 하이브리드로 두 약점 상쇄 <span class="pb">Bakkerud(5)</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TARGET -->
+<section class="section section-alt" id="target">
+  <div class="container">
+    <div class="eyebrow">02 / 타겟 전략</div>
+    <h2 class="section-title">같은 레버, 완전히 다른 경험</h2>
+    <p class="lead">Bakkerud(5번) 4층 프레임워크: 물질적 수준(하드웨어)은 고정하고 표상적 수준(화면·스토리·난이도)만 교체. 제작비 절감과 두 타겟 동시 공략을 동시에 달성합니다.</p>
+
+    <div class="target-grid">
+      <div class="card card-s">
+        <div class="eyebrow" style="color:var(--story)">타겟 A</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--story-dark);margin-bottom:1rem">아이들</div>
+        <ul class="tlist" style="color:var(--story-dark)">
+          <li style="border-color:#BFDBFE">유능감 중심: 쉬운 성공, 즉각적 폭발 이펙트 <span class="pb b">SDT(10)</span></li>
+          <li style="border-color:#BFDBFE">색+아이콘+소리 3중 힌트 → GameFlow 피드백 <span class="pb b">GameFlow(11)</span></li>
+          <li style="border-color:#BFDBFE">Nacke: 고각성 즉각 반응 → 말보다 몸이 먼저 "재밌다" <span class="pb b">Nacke(14)</span></li>
+          <li style="border-color:#BFDBFE">실패해도 재시도 가능 — 좌절 없는 곡선</li>
+        </ul>
+      </div>
+      <div class="card card-f">
+        <div class="eyebrow" style="color:var(--free)">타겟 B</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--free-dark);margin-bottom:1rem">2030 커플</div>
+        <ul class="tlist" style="color:var(--free-dark)">
+          <li style="border-color:#A7F3D0">관계성 중심: 2인 협동으로만 깨는 구조 <span class="pb g">SDT(10)</span></li>
+          <li style="border-color:#A7F3D0">Yee 사회 동기: 함께 이야기 만들기 <span class="pb g">Yee(13)</span></li>
+          <li style="border-color:#A7F3D0">히든 미션 6개 → 커플 전용 에필로그 <span class="pb g">Calleja(4)</span></li>
+          <li style="border-color:#A7F3D0">저녁 19시↑ 조명·BGM 전환 → 커플 방탈출 모드</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="display:grid;grid-template-columns:1fr auto 1fr;gap:1.25rem;align-items:center">
+      <div>
+        <div style="font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:.35rem">아이 모드 — S6 환경 플랜트</div>
+        <div style="font-size:.875rem">색깔별 레버 당기면 해당 분리함 뚜껑 열림. 3중 힌트, 재시도 가능.</div>
+      </div>
+      <div style="font-size:1rem;color:var(--muted);font-weight:600;text-align:center">vs<br><span style="font-size:.65rem;display:block;margin-top:.25rem">같은 레버 <span class="pb">Bakkerud(5)</span></span></div>
+      <div>
+        <div style="font-size:.72rem;color:var(--muted);font-weight:600;margin-bottom:.35rem">커플 모드 — S6 환경 플랜트</div>
+        <div style="font-size:.875rem">레버 좌우 분할. 고속 모드에서 혼자 불가 → 자연스러운 역할 분담.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- STORY ZONE -->
+<section class="section" id="story">
+  <div class="container">
+    <div class="eyebrow">03 / 스토리존 11개</div>
+    <h2 class="section-title">순서형 지그재그 일방 동선</h2>
+    <p class="lead">Shin&Woo(9번) 패턴①: 스토리 아크를 좁은 경로에 단단히 묶기. Fragments(8번): 각 챕터는 벽쪽 배치 — 단서가 가려지지 않아야 내러티브 몰입이 유지됩니다.</p>
+
+    <div class="story-path">
+
+      <!-- Row 1: S1 → S2 → S3 -->
+      <div class="srow">
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S1</span>타임 허브</div>
+          <div class="sc-desc">8m LED 시계탑 · RFID 팀 등록 · 역할 카드 · 90평<br><span class="pb b">Fragments</span> 현존감 전용 랜드마크 — 게임 없음</div>
+        </div>
+        <div class="sarrow">→</div>
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S2</span>브리핑 룸</div>
+          <div class="sc-desc">360도 스크린 · 실루엣 영상 통합 · 25평<br><span class="pb b">Wirth(12)</span> SSM 공간지도 형성 시작</div>
+        </div>
+      </div>
+
+      <div class="sturn r">↓</div>
+
+      <!-- Row 2: S4 → S3 reversed -->
+      <div class="srow">
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S4</span>파라오의 암호</div>
+          <div class="sc-desc">히에로글리프 터치 패널 · 바닥 압력 센서 · 30평<br><span class="pb b">Uncle Roy(7)</span> 방 분할 2인 협동</div>
+        </div>
+        <div class="sarrow">←</div>
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S3</span>쥬라기 정거장</div>
+          <div class="sc-desc">공룡 알 분류 레버 · 10m 스크린 · 45평<br>레버 구조 = S6와 동일 하드웨어 <span class="pb b">Bakkerud(5)</span></div>
+        </div>
+      </div>
+
+      <div class="sturn l">↓</div>
+
+      <!-- Row 3: S5 → right blank -->
+      <div class="srow">
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S5</span>증기 엔진 공장</div>
+          <div class="sc-desc">실물 레버·밸브 모형 · 30초 경보 대응 · 35평<br><span class="pb b">SDT(10)</span> 계기판 읽기+레버 조작 분리 협동</div>
+        </div>
+        <div class="sarrow">↓</div>
+        <div style="visibility:hidden" class="sc"></div>
+      </div>
+
+      <!-- S6 FULL WIDTH -->
+      <div class="srow-full">
+        <div class="sc key" style="border-radius:8px;padding:1rem 1.25rem">
+          <div class="sc-name">
+            <span class="sc-num k">S6</span>
+            <span style="font-size:.9rem;font-weight:700;color:var(--gold-dark)">★ 핵심 — 2087 환경 플랜트 · 80평 (전폭 배치)</span>
+          </div>
+          <div class="sc-desc" style="color:var(--gold-dark)">
+            15m 대형 스크린 + 미래 공장 조형물 + 분리수거 레버 5개.<br>
+            스토리존 클라이맥스. <span class="pb a">Fragments(8)</span> 분리수거함 실제 형태 → 현실 사물 의미 연결.
+            <span class="pb a">Jenkins(2)</span> 연행적 스토리 — 플레이어가 직접 미래 도시 복구.
+          </div>
+        </div>
+      </div>
+
+      <div class="sturn c">↓</div>
+
+      <!-- Row 4: S7 → S8 → S9 -->
+      <div style="display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:.5rem;align-items:center">
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S7</span>우주 정거장</div>
+          <div class="sc-desc">바닥 달표면 투사 · 부품 조립 · 40평<br><span class="pb b">Wirth(12)</span> 저중력 비주얼 SSM</div>
+        </div>
+        <div class="sarrow">→</div>
+        <div class="sc">
+          <div class="sc-name"><span class="sc-num">S8</span>타임 봉인 의식</div>
+          <div class="sc-desc">홀로그램 지구본 RFID 파편 · 15평<br><span class="pb b">SDT(10)</span> 유능감 최고점</div>
+        </div>
+        <div class="sarrow">→</div>
+        <div class="sc" style="border-radius:50px;text-align:center">
+          <div class="sc-name" style="justify-content:center"><span class="sc-num">S9</span>복원된 지구</div>
+          <div class="sc-desc" style="text-align:center">원형 돔 프로젝션<br>엔딩 포토존 · 45평<br><span class="pb b">Calleja(4)</span></div>
+        </div>
+      </div>
+
+      <div class="sturn l" style="margin-top:.25rem">↓ 분기</div>
+
+      <!-- S10/S11 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+        <div class="sc side">
+          <div class="sc-name" style="color:var(--text)"><span class="sc-num" style="background:#6B7280">S10</span>타임 패러독스 룸</div>
+          <div class="sc-desc">낮 = 아이 퀴즈 / 저녁 19시↑ = 커플 방탈출 30분. 20평<br><span class="pb">Bakkerud(5)</span> 동일 하드웨어 표상층만 교체</div>
+        </div>
+        <div class="sc side">
+          <div class="sc-name" style="color:var(--text)"><span class="sc-num" style="background:#6B7280">S11</span>히든 에필로그</div>
+          <div class="sc-desc">커플 히든 미션 완주 전용. 개인화 영상 · 포토카드. 10평<br><span class="pb">Calleja(4)</span> 매크로 참여 극대화</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FREE ZONE -->
+<section class="section section-alt" id="free">
+  <div class="container">
+    <div class="eyebrow">04 / 자유탐험존 9개</div>
+    <h2 class="section-title">넓게 흩뿌리기 — 자유 순서</h2>
+    <p class="lead">Shin&Woo(9번) 패턴②: 주제 콘텐츠를 넓은 경로에 느슨하게 매핑. 어디서든 진입·이탈 가능. 출구를 자유탐험존 통과하도록 설계해 "아직 못 한 것"이 눈에 보이게 — Calleja 매크로 재방문.</p>
+
+    <div class="free-grid">
+      <div class="fc big">
+        <div class="fc-id">F1 · 60평 · 최대 규모</div>
+        <div class="fc-name">색깔 전쟁 — 바닥 LED 팀 점령전</div>
+        <div class="fc-desc">200㎡ 바닥 전체 LED. 4팀 동시. 점프·발구르기 → 착지 지점이 팀 색으로 변색. 3분 제한. 상대 구역 밟으면 탈색. <span class="pb g">Nacke(14)</span> 고각성 즉각 피드백 · <span class="pb g">Yee(13)</span> 경쟁 동기</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F2 · 25평</div>
+        <div class="fc-name">빛의 악기</div>
+        <div class="fc-desc">가로 레이저 40줄. 차단 시 음계 발생. 여러 명 동시 → 화음 자동 생성. 15초마다 악기 전환.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F3 · 20평</div>
+        <div class="fc-name">거울의 시간</div>
+        <div class="fc-desc">AR 거울 3개. 실루엣 감지 → 4개 시대 의상 합성. 커플 싱크 모드. QR 즉시 저장.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F4 · 25평</div>
+        <div class="fc-name">대형 균형 저울</div>
+        <div class="fc-desc">4암 물리 저울. 동물 무게 블록으로 전체 균형 맞추기. 실시간 반응. 2인 각자 반쪽 담당.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F5 · 35평</div>
+        <div class="fc-name">기후 실험실</div>
+        <div class="fc-desc">투명 돔 5개 (눈·비·강풍·안개·우박). 체험 후 그림 퀴즈 3개. 5개 완주 시 기상 마스터 칭호.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F6 · 25평</div>
+        <div class="fc-name">에너지 자전거</div>
+        <div class="fc-desc">발전 자전거 10대. 발전량 합산 → 미래 마을 점등. 2대: 가로등 / 10대: 마을 전체+불꽃놀이.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F7 · 20평</div>
+        <div class="fc-name">거대 핀볼</div>
+        <div class="fc-desc">3m 실물+LED 핀볼. 좌우 레버 각 1개씩 담당. 협동 필수. LED 장애물은 시즌별 교체.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F8 · 25평</div>
+        <div class="fc-name">사운드 정글</div>
+        <div class="fc-desc">소리 패턴으로 동물 소환. 높은 소리→새, 낮은 소리→코끼리. 2인 화음→희귀 동물. 도감 수집.</div>
+      </div>
+      <div class="fc">
+        <div class="fc-id">F9 · 15평</div>
+        <div class="fc-name">실루엣 아트</div>
+        <div class="fc-desc">그림자 인식 AI. 실루엣→동물 자동 매칭. 여러 명 합치면 더 큰 동물. 포토 캡처.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SPACE / FLOOR PLAN -->
+<section class="section" id="space">
+  <div class="container">
+    <div class="eyebrow">05 / 공간 배치</div>
+    <h2 class="section-title">1000평 배치도</h2>
+    <p class="lead">Fragments(8번): 중앙 랜드마크는 현존감 전용. 스토리존 챕터는 벽쪽 배치로 내러티브 몰입 유지. 자유탐험존은 개방형 그리드. GameFlow(11번): 두 존 사이 음향 차단.</p>
+
+    <div class="fp">
+      <div class="fp-entrance">출입구 — 입구 · 티켓팅 · RFID 밴드 발급 · 물품보관 (165평)</div>
+      <div class="fp-hub-row">
+        <div class="fp-svc">
+          <div style="color:var(--muted)">카페 · 휴게공간</div>
+          <div style="color:var(--muted)">화장실 · 수유실</div>
+          <div style="color:#9CA3AF;font-size:.7rem">55평</div>
+        </div>
+        <div class="fp-hub">
+          <div style="font-size:.95rem;font-weight:700;color:var(--story)">S1 타임 허브</div>
+          <div style="font-size:.78rem;color:var(--story);margin:.25rem 0">8m LED 시계탑 랜드마크 · RFID 팀 등록</div>
+          <div style="font-size:.7rem;color:var(--story);opacity:.75">90평 — Fragments: 현존감 전용, 게임 없이 공간이 먼저 말하게</div>
+        </div>
+        <div class="fp-entry">
+          <div style="font-size:.78rem;color:var(--story)">스토리존 입구</div>
+          <div style="font-size:1.25rem;color:var(--story);line-height:1">→</div>
+          <div style="font-size:.7rem;color:var(--story)">Shin&Woo ①</div>
+          <div style="font-size:.7rem;color:var(--story)">좁은 일방 동선</div>
+        </div>
+      </div>
+      <div class="fp-zones">
+        <div class="fp-free">
+          <div style="font-size:.78rem;font-weight:700;color:var(--free);text-align:center;margin-bottom:.4rem">자유탐험존 (300평)</div>
+          <div style="font-size:.7rem;color:var(--free);text-align:center;margin-bottom:.6rem">Shin&Woo ②: 넓게 흩뿌리기</div>
+          <div class="fp-room-grid">
+            <div class="fp-room span2">F1 색깔 전쟁 (60평)</div>
+            <div class="fp-room">F2 빛의 악기</div>
+            <div class="fp-room">F3 거울의 시간</div>
+            <div class="fp-room">F4 균형 저울</div>
+            <div class="fp-room">F5 기후 실험실</div>
+            <div class="fp-room">F6 에너지 자전거</div>
+            <div class="fp-room">F7 거대 핀볼</div>
+            <div class="fp-room">F8 사운드 정글</div>
+            <div class="fp-room">F9 실루엣 아트</div>
+          </div>
+          <div style="background:#F9FAFB;border-radius:4px;padding:4px 8px;font-size:.68rem;color:var(--muted);text-align:center;margin-top:4px">출구 경유 → Calleja: 아직 못 한 것 보이게</div>
+        </div>
+        <div class="fp-story">
+          <div style="font-size:.78rem;font-weight:700;color:var(--story);text-align:center;margin-bottom:.4rem">스토리존 (380평) — 지그재그 일방</div>
+          <div style="font-size:.7rem;color:var(--story);text-align:center;margin-bottom:.6rem">Fragments: 벽쪽 배치 → 내러티브 몰입↑</div>
+          <div class="fp-path">
+            <div class="fp-pr">
+              <div class="fp-sroom" style="flex:1">①S2 브리핑 25평</div>
+              <div class="fp-pa">→</div>
+              <div class="fp-sroom" style="flex:1.5">②S3 쥬라기 45평</div>
+            </div>
+            <div style="text-align:right;padding-right:calc(37.5% + 8px);color:var(--story);font-size:.85rem">↓</div>
+            <div class="fp-pr">
+              <div class="fp-sroom" style="flex:1">④S5 증기 35평</div>
+              <div class="fp-pa">←</div>
+              <div class="fp-sroom" style="flex:1.5">③S4 이집트 30평</div>
+            </div>
+            <div style="color:var(--story);font-size:.85rem;padding-left:2px">↓</div>
+            <div class="fp-sroom key" style="text-align:center">⑤ S6 환경 플랜트 ★ 80평 (전폭)</div>
+            <div style="text-align:center;color:var(--gold);font-size:.85rem">↓</div>
+            <div class="fp-pr">
+              <div class="fp-sroom" style="flex:1">⑥S7 우주 40평</div>
+              <div class="fp-pa">→</div>
+              <div class="fp-sroom" style="flex:1">⑦S8 봉인 15평</div>
+              <div class="fp-pa">→</div>
+              <div class="fp-sroom" style="flex:1;border-radius:20px;text-align:center">⑧S9 돔 45평</div>
+            </div>
+            <div class="fp-pr" style="margin-top:3px">
+              <div class="fp-sroom" style="flex:1;background:#F9FAFB;border-color:#E5E7EB;color:var(--muted)">S10 패러독스 20평</div>
+              <div style="width:3px"></div>
+              <div class="fp-sroom" style="flex:1;background:#F9FAFB;border-color:#E5E7EB;color:var(--muted)">S11 히든 10평</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="size-row">
+      <div class="size-chip"><div style="font-size:1.25rem;font-weight:700;color:var(--story)">380평</div><div style="font-size:.72rem;color:var(--muted)">스토리존</div></div>
+      <div class="size-chip"><div style="font-size:1.25rem;font-weight:700;color:var(--free)">300평</div><div style="font-size:.72rem;color:var(--muted)">자유탐험존</div></div>
+      <div class="size-chip"><div style="font-size:1.25rem;font-weight:700;color:var(--text)">220평</div><div style="font-size:.72rem;color:var(--muted)">입구/서비스</div></div>
+      <div class="size-chip"><div style="font-size:1.25rem;font-weight:700;color:var(--muted)">100평</div><div style="font-size:.72rem;color:var(--muted)">통로/동선</div></div>
+      <div class="size-chip dark"><div style="font-size:1.25rem;font-weight:700;color:#F5F3EE">1,000평</div><div style="font-size:.72rem;color:rgba(245,243,238,.5)">합계</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PRINCIPLES -->
+<section class="section section-alt" id="principles">
+  <div class="container">
+    <div class="eyebrow">06 / 설계 원칙</div>
+    <h2 class="section-title">6가지 핵심 설계 결정</h2>
+    <p class="lead">각 결정은 트렌드가 아니라 검증된 논문에서 도출했습니다. 결정의 이유를 설명할 수 있어야 투자자와 운영진을 설득할 수 있습니다.</p>
+
+    <div class="prin-grid">
+      <div class="prin" data-n="01">
+        <div class="prin-title">현존감 전용 랜드마크 <span class="pb b">Fragments(8)</span></div>
+        <div class="prin-desc">S1 타임 허브에는 게임 없음. 큰 공간+중앙 구조물은 현존감↑이지만 내러티브 몰입↓(H2 역전, p=.002). 따라서 첫인상용으로만 배치하고 스토리는 챕터 안쪽 벽쪽에 배치.</div>
+      </div>
+      <div class="prin" data-n="02">
+        <div class="prin-title">두 동선 패턴 <span class="pb b">Shin&Woo(9)</span></div>
+        <div class="prin-desc">AR 스토리 작가 22명이 자연스럽게 수렴한 두 패턴: 스토리존=좁은 일방 지그재그(이야기 순서 고정), 자유탐험존=넓게 흩뿌리기(자유 순서). 두 패턴을 공간에 그대로 구현.</div>
+      </div>
+      <div class="prin" data-n="03">
+        <div class="prin-title">현실 사물 의미 연결 <span class="pb a">Fragments(8)</span></div>
+        <div class="prin-desc">분리수거함 형태 레버, 실물 증기 엔진 모형. 참가자들은 현실 사물의 원래 역할을 무의식적으로 기대함(TV 앞에서 영상 기대). 현존감과 내러티브 몰입 동시 상승.</div>
+      </div>
+      <div class="prin" data-n="04">
+        <div class="prin-title">같은 하드웨어, 다른 표상층 <span class="pb">Bakkerud(5)</span></div>
+        <div class="prin-desc">S3 쥬라기와 S6 환경 플랜트는 레버 구조 동일. S10은 조명만 바꿔 아이 퀴즈↔커플 방탈출 전환. 4층 중 물질적 수준(하드웨어) 고정, 표상적 수준(화면·스토리)만 교체.</div>
+      </div>
+      <div class="prin" data-n="05">
+        <div class="prin-title">현존감↔몰입 트레이드오프 해결 <span class="pb b">Wirth(12)</span></div>
+        <div class="prin-desc">Wirth SSM 2단계: 공간지도 형성(현존감)과 이야기 처리(내러티브 몰입)가 동시에 일어날 수 있도록, 챕터 내 장애물이 단서를 가리지 않는 벽쪽 배치 원칙 적용.</div>
+      </div>
+      <div class="prin" data-n="06">
+        <div class="prin-title">매크로 참여로 재방문 설계 <span class="pb g">Calleja(4)</span></div>
+        <div class="prin-desc">RFID 밴드로 방문 기록 저장. S11 히든 에필로그는 커플 전용, 재방문 시 이전 기록 이어받기. 출구를 자유탐험존 통과하도록 설계 — "아직 못 한 것"이 눈에 들어오게.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PAPERS -->
+<section class="section" id="papers">
+  <div class="container">
+    <div class="eyebrow">07 / 설계 근거 논문 14편</div>
+    <h2 class="section-title">두 그룹으로 설계의 전체를 커버</h2>
+    <p class="lead">그룹 1은 "공간이 어떻게 이야기를 만드는가", 그룹 2는 "왜 재미를 느끼는가 + 어떻게 측정하는가". 합치면 설계-경험-측정의 완성된 프레임이 됩니다.</p>
+
+    <div style="font-size:.78rem;font-weight:600;color:var(--story);margin-bottom:.625rem">그룹 1 — 게임·AR 공간 & 스토리텔링 (9편)</div>
+    <div class="paper-grid" style="margin-bottom:1.75rem">
+      <div class="paper">
+        <div class="p-num">01</div>
+        <div class="p-title">Aarseth, Allegories of Space (2001)</div>
+        <div class="p-meta">게임 공간은 현실의 모방이 아니라 "플레이가 되도록" 의도적으로 깨놓은 것</div>
+        <div class="p-key" style="color:var(--story)">출발점 개념 틀</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">02</div>
+        <div class="p-title">Jenkins, Game Design as Narrative Architecture (2004)</div>
+        <div class="p-meta">환기적·연행적·임베딩·창발적 스토리텔링 4가지. 스토리존 서사 구조의 직접 근거</div>
+        <div class="p-key" style="color:var(--story)">스토리존 서사 구조</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">03</div>
+        <div class="p-title">Nitsche, Video Game Spaces (2008)</div>
+        <div class="p-meta">게임 공간을 5개 층(규칙·미디어·허구·플레이·사회)으로 분석하는 기본 틀</div>
+        <div class="p-key" style="color:var(--story)">공간 분석 기본 틀</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">04</div>
+        <div class="p-title">Calleja, In-Game (2011)</div>
+        <div class="p-meta">6차원 참여 × 마이크로/매크로. 인코퍼레이션 개념. RFID 재방문 설계의 직접 근거</div>
+        <div class="p-key" style="color:var(--story)">재방문 설계 핵심</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">05</div>
+        <div class="p-title">Bakkerud, Ontology of Game Spatiality (2023)</div>
+        <div class="p-meta">4층 프레임워크. 같은 하드웨어 다른 표상층 전략의 이론 근거</div>
+        <div class="p-key" style="color:var(--story)">하드웨어 공유 전략</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">06</div>
+        <div class="p-title">Benford et al., Can You See Me Now? (2006)</div>
+        <div class="p-meta">GPS 오차를 디자인 재료로. 불확실성 대응 5가지 전략</div>
+        <div class="p-key" style="color:var(--story)">RFID 오류 대응</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">07</div>
+        <div class="p-title">Flintham et al., Uncle Roy All Around You (2003)</div>
+        <div class="p-meta">실제+가상 공간 동시 탐험. S4 파라오 협동과 S10 방탈출의 직접 모델</div>
+        <div class="p-key" style="color:var(--story)">S4·S10 협동 모델</div>
+      </div>
+      <div class="paper" style="border-color:#FDE68A">
+        <div class="p-num" style="color:var(--gold)">08 ★</div>
+        <div class="p-title">Shin et al., Fragments AR (CHI 2021)</div>
+        <div class="p-meta">현존감↑ ↔ 내러티브 몰입↓ 트레이드오프 실증(p=.002). 현실 사물 의미 연결 제언. 벽쪽 배치가 내러티브 몰입 최고</div>
+        <div class="p-key" style="color:var(--gold)">★ 공간 배치 직접 근거</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">09</div>
+        <div class="p-title">Shin & Woo, How Space is Told (CHI 2023)</div>
+        <div class="p-meta">AR 작가 22명이 수렴한 두 동선 패턴: 좁은 경로(스토리)·넓은 경로(탐험)</div>
+        <div class="p-key" style="color:var(--story)">동선 설계 직접 근거</div>
+      </div>
+    </div>
+
+    <div style="font-size:.78rem;font-weight:600;color:var(--free);margin-bottom:.625rem">그룹 2 — 플레이어 동기 & 측정 (5편)</div>
+    <div class="paper-grid">
+      <div class="paper">
+        <div class="p-num">10</div>
+        <div class="p-title">Ryan et al., SDT & Video Games (2006)</div>
+        <div class="p-meta">자율성·유능감·관계성 충족이 재미·웰빙 예측. 아이/커플 설계 분기의 심리 근거</div>
+        <div class="p-key" style="color:var(--free)">타겟 설계 분기</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">11</div>
+        <div class="p-title">Sweetser & Wyeth, GameFlow (2005)</div>
+        <div class="p-meta">집중·도전·실력·컨트롤·목표·피드백·몰입·사회 8요소. 어트랙션 설계 체크리스트</div>
+        <div class="p-key" style="color:var(--free)">어트랙션 품질 기준</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">12</div>
+        <div class="p-title">Wirth et al., Spatial Presence Model (2007)</div>
+        <div class="p-meta">SSM 2단계: 공간지도 형성 → 기준틀화. Fragments 발견의 이론 설명 틀</div>
+        <div class="p-key" style="color:var(--free)">현존감 설계 원리</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">13</div>
+        <div class="p-title">Yee, Motivations for Play (2006)</div>
+        <div class="p-meta">성취·사회·몰입 3요인 (~3,000명). 커플=관계성, 아이=성취/유능감 동기 프로파일</div>
+        <div class="p-key" style="color:var(--free)">타겟 동기 프로파일</div>
+      </div>
+      <div class="paper">
+        <div class="p-num">14</div>
+        <div class="p-title">Nacke & Lindley, Affective Ludology (2008)</div>
+        <div class="p-meta">EEG·심박수로 플로우 실시간 측정. 즉각 피드백 설계의 신경과학적 근거</div>
+        <div class="p-key" style="color:var(--free)">즉각 피드백 근거</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;color:#F5F3EE;margin-bottom:.375rem">타임레인저 — TIME RANGERS</div>
+      <div>1000평 실내 테마파크 기획 제안 · 부산 칠드런스 뮤지엄 리뉴얼</div>
+      <div style="margin-top:.25rem;opacity:.5;font-size:.72rem">아이들 + 2030 커플 · 스토리존 11개 + 자유탐험존 9개 · 14편 논문 기반 설계</div>
+    </div>
+    <div style="text-align:right;font-size:.75rem;line-height:1.8">
+      <div style="color:rgba(245,243,238,.4)">설계 근거 논문</div>
+      <div>Aarseth · Jenkins · Nitsche · Calleja · Bakkerud</div>
+      <div>Benford · Flintham · Shin et al. · Wirth</div>
+      <div>Ryan · Sweetser · Yee · Nacke</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav-links a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => {
+        const active = l.getAttribute('href') === '#' + e.target.id;
+        l.classList.toggle('active', active);
+      });
+    }
+  });
+}, {threshold: 0.35, rootMargin: '-60px 0px -60px 0px'});
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
